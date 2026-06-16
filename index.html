@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Night Planner AI — Discover Your Perfect Film Match</title>
+  <meta name="description" content="Discover curated movie recommendations for movie nights, date nights, sleepovers, or solo marathons powered by our intelligent Movie Night Planner AI agent.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍿</text></svg>">
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Background Glowing Spheres -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <div class="app-container">
+    <!-- LEFT SIDEBAR: Memory & Controls -->
+    <aside class="sidebar-panel">
+      <div class="sidebar-header">
+        <span class="icon-logo">🍿</span>
+        <div>
+          <h1>Movie Night AI</h1>
+          <p class="tagline">Personal Movie Matchmaker</p>
+        </div>
+      </div>
+
+      <!-- Live AI Memory Tracker -->
+      <div class="sidebar-section">
+        <h2>🧠 AI Memory Monitor</h2>
+        <p class="section-desc">What the agent currently remembers about you in this session.</p>
+        
+        <div class="memory-grid">
+          <div class="memory-item">
+            <span class="mem-label">🎭 Mood</span>
+            <span id="mem-mood" class="mem-value none">None</span>
+          </div>
+          
+          <div class="memory-item">
+            <span class="mem-label">👍 Genres Liked</span>
+            <div id="mem-liked-genres" class="mem-tags">
+              <span class="empty-tag">None yet</span>
+            </div>
+          </div>
+
+          <div class="memory-item">
+            <span class="mem-label">👎 Genres Disliked</span>
+            <div id="mem-disliked-genres" class="mem-tags">
+              <span class="empty-tag">None yet</span>
+            </div>
+          </div>
+
+          <div class="memory-item">
+            <span class="mem-label">⏱️ Max Runtime</span>
+            <span id="mem-runtime" class="mem-value">Unlimited</span>
+          </div>
+
+          <div class="memory-item">
+            <span class="mem-label">🌐 Language</span>
+            <span id="mem-language" class="mem-value">Any</span>
+          </div>
+          
+          <div class="memory-item">
+            <span class="mem-label">⭐️ Favorites</span>
+            <div id="mem-favorites" class="mem-tags">
+              <span class="empty-tag">None yet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advanced Planner Modes -->
+      <div class="sidebar-section">
+        <h2>⚙️ Advanced Modes</h2>
+        <div class="modes-list">
+          <label class="switch-container">
+            <div class="switch-info">
+              <span class="switch-title">🍿 Marathon Mode</span>
+              <span class="switch-desc">Opening, Main, and Late-night picks</span>
+            </div>
+            <input type="checkbox" id="toggle-marathon">
+            <span class="slider"></span>
+          </label>
+
+          <label class="switch-container">
+            <div class="switch-info">
+              <span class="switch-title">🎉 Sleepover Mode</span>
+              <span class="switch-desc">High-energy group watch picks</span>
+            </div>
+            <input type="checkbox" id="toggle-sleepover">
+            <span class="slider"></span>
+          </label>
+
+          <label class="switch-container">
+            <div class="switch-info">
+              <span class="switch-title">🕯️ Date Night Mode</span>
+              <span class="switch-desc">Romance/Drama, zero scary content</span>
+            </div>
+            <input type="checkbox" id="toggle-datenight">
+            <span class="slider"></span>
+          </label>
+
+          <label class="switch-container">
+            <div class="switch-info">
+              <span class="switch-title">💎 Hidden Gems Mode</span>
+              <span class="switch-desc">Lesser-known highly rated indie films</span>
+            </div>
+            <input type="checkbox" id="toggle-hiddengems">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-reset" class="btn btn-secondary">🔄 Reset Session</button>
+    </aside>
+
+    <!-- CENTER PANEL: Chat Interface -->
+    <main class="chat-panel">
+      <div class="panel-header">
+        <div class="agent-avatar-status">
+          <span class="agent-avatar">🤖</span>
+          <div>
+            <h2>Movie Night Planner AI</h2>
+            <div class="status-indicator">
+              <span class="status-dot"></span>
+              <span>Online & Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Log Area -->
+      <div class="chat-history-container" id="chat-history">
+        <!-- Welcoming messages will be inserted here dynamically -->
+      </div>
+
+      <!-- Dynamic Suggestion Panel (chips) -->
+      <div id="suggestion-panel" class="suggestion-panel-container">
+        <!-- Quick choice buttons rendered here depending on the chat flow stage -->
+      </div>
+
+      <!-- Chat Input Area -->
+      <form id="chat-form" class="chat-input-area">
+        <input 
+          type="text" 
+          id="chat-input" 
+          placeholder="Tell the AI your movie preferences or type 'Recommend movies like Interstellar'..." 
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="btn-send" class="btn btn-primary">
+          <span>Send</span>
+          <svg class="send-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </main>
+
+    <!-- RIGHT PANEL: Visual Movie Deck -->
+    <section class="deck-panel">
+      <div class="panel-header">
+        <h2>🎬 Curated Recommendations</h2>
+        <span class="badge-count" id="recommendation-count">4 Movies</span>
+      </div>
+
+      <div class="deck-scroll-container" id="movie-deck">
+        <!-- Visual cards representing Top Rec, Crowd Pleaser, Hidden Gem, and Wild Card are rendered here -->
+        <div class="empty-deck-state" id="empty-deck-state">
+          <div class="empty-icon">🗺️</div>
+          <h3>Your Movie Deck is Empty</h3>
+          <p>Answer the discovery questions in the chat or type a movie similar match to reveal recommendations here!</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

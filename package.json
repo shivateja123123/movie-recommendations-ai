@@ -1,0 +1,11 @@
+{
+  "name": "movie-night-planner-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Movie Night Planner AI agent dashboard application",
+  "scripts": {
+    "test": "node test_agent.js",
+    "dev": "npx -y lite-server"
+  },
+  "dependencies": {}
+}
